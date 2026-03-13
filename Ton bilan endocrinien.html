@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>"Healthy is the new Sexy";
+Et toi, a quel point veux tu l'être</title>
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#f3f5fa;
+  padding:40px;
+}
+.container{
+  max-width:900px;
+  margin:auto;
+  background:white;
+  padding:40px;
+  border-radius:10px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+.section{display:none}
+.section.active{display:block}
+
+.options{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:8px;
+  margin-top:15px;
+}
+
+label{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:6px;
+  cursor:pointer;
+  border:1px solid #ccc;
+  border-radius:6px;
+  transition:0.2s;
+}
+label:hover{background:#eef;}
+
+input[type="checkbox"], input[type="radio"]{
+  margin-right:6px;
+}
+
+button{
+  margin-top:25px;
+  padding:12px 25px;
+  border:none;
+  background:#4a73ff;
+  color:white;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+/* Tube PE */
+.tube-container{
+  width:60px;
+  height:300px;
+  border:2px solid #666;
+  border-radius:15px;
+  margin:auto;
+  position:relative;
+  background:#ddd;
+  overflow:hidden;
+}
+.tube-fill{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:0%;
+  background:linear-gradient(to top, red, orange, yellow, green);
+  transition:height 1s ease;
+}
+.tooltip{
+  font-size:0.9em;
+  background:#e1f5fe;
+  padding:8px 12px;
+  border-radius:10px;
+  margin-top:10px;
+}
+ul{
+  margin-top:10px;
+  padding-left:0;
+  list-style:none;
+}
+ul li::before{content:"- "; margin-right:6px;}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Healthy is the new $exy<br>
+Et toi, à quel point veux-tu l'être?</h1>
+
+<!-- SECTION 1: Age -->
+<div class="section active" id="section1">
+<h2>Quel âge avez vous? </h2>
+<label><input type="radio" name="age" value="14-17">14-17 ans</label>
+<label><input type="radio" name="age" value="18-22">18-22 ans</label>
+<label><input type="radio" name="age" value="23-25">23-25 ans</label>
+<button onclick="nextSection(2)">Continuer</button>
+</div>
+
+<!-- SECTION 2: Produits -->
+<div class="section" id="section2">
+<h2>Quels produits utilisez vous au quotidien?</h2>
+<div class="options">
+<label><input type="checkbox" data-risk="2" data-msg="Parfum = parabènes et phtalates.">Parfum</label>
+<label><input type="checkbox" data-risk="2" data-msg="Déodorant classique = aluminium et sels d’aluminium.">Déodorant</label>
+<label><input type="checkbox" data-risk="2" data-msg="Shampoing classique = sulfates et conservateurs.">Shampoing classique</label>
+<label><input type="checkbox" data-risk="2" data-msg="Gel douche classique = parfums et agents chimiques.">Gel douche</label>
+<label><input type="checkbox" data-risk="1" data-msg="Savon solide naturel = peu de produits chimiques.">Savon solide</label>
+<label><input type="checkbox" data-risk="2" data-msg="Crème hydratante = silicones et conservateurs.">Crème hydratante</label>
+<label><input type="checkbox" data-risk="3" data-msg="Vernis à ongles = solvants et perturbateurs endocriniens.">Vernis à ongles</label>
+<label><input type="checkbox" data-risk="2" data-msg="Maquillage classique = parabènes et phtalates.">Maquillage</label>
+<label><input type="checkbox" data-risk="2" data-msg="Crème solaire chimique = filtres chimiques.">Crème solaire chimique</label>
+<label><input type="checkbox" data-risk="2" data-msg="Produits ménagers classiques = agents tensioactifs et parfums.">Produits ménagers</label>
+<label><input type="checkbox" data-risk="2" data-msg="Désodorisants = parfum synthétique.">Désodorisant intérieur</label>
+<label><input type="checkbox" data-risk="2" data-msg="Bougies parfumées = solvants et huiles parfumées.">Bougies parfumées</label>
+<label><input type="checkbox" data-risk="2" data-msg="Lessive classique = tensioactifs et parfums.">Lessive</label>
+<label><input type="checkbox" data-risk="2" data-msg="Assouplissant = parfums et produits chimiques.">Assouplissant</label>
+<label><input type="checkbox" data-risk="3" data-msg="Plastique chauffé = BPA et phtalates.">Plastique micro-ondes</label>
+<label><input type="checkbox" data-risk="2" data-msg="Bouteilles plastique = BPA et phtalates.">Bouteilles plastique</label>
+<label><input type="checkbox" data-risk="2" data-msg="Film plastique alimentaire = plastifiants.">Film plastique alimentaire</label>
+<label><input type="checkbox" data-risk="2" data-msg="Boîtes de conserve = BPA dans la résine.">Boîtes de conserve</label>
+<label><input type="checkbox" data-risk="2" data-msg="Poêle antiadhésive = PTFE et PFOA.">Poêle antiadhésive</label>
+</div>
+<div class="tooltip" id="tooltipProd"></div>
+<button onclick="nextSection(3)">Continuer</button>
+</div>
+
+<!-- SECTION 3: Hobbies -->
+<div class="section" id="section3">
+<h2>Quels sont vos hobbies?</h2>
+<div class="options">
+<label><input type="checkbox" data-hobby="sport">Sport</label>
+<label><input type="checkbox" data-hobby="fitness">Fitness</label>
+<label><input type="checkbox" data-hobby="gaming">Jeux vidéo</label>
+<label><input type="checkbox" data-hobby="cuisine">Cuisine</label>
+<label><input type="checkbox" data-hobby="bricolage">Bricolage</label>
+<label><input type="checkbox" data-hobby="jardinage">Jardinage</label>
+<label><input type="checkbox" data-hobby="peinture">Peinture / dessin</label>
+<label><input type="checkbox" data-hobby="natation">Natation</label>
+<label><input type="checkbox" data-hobby="randonnée">Randonnée</label>
+<label><input type="checkbox" data-hobby="cyclisme">Cyclisme</label>
+<label><input type="checkbox" data-hobby="musique">Musique</label>
+</div>
+<button onclick="generateHobbyProducts()">Continuer</button>
+</div>
+
+<!-- SECTION 4: Produits hobbies -->
+<div class="section" id="section4">
+<h2>Selectionnez les produits que vous utilisez en lien avec vos hobbies</h2>
+<div id="hobbyProducts"></div>
+<div class="tooltip" id="tooltipHobby"></div>
+<button onclick="showResults()">Voir mon bilan</button>
+</div>
+
+<!-- SECTION 5: Bilan -->
+<div class="section" id="section5">
+<h2>Votre bilan d'exposition</h2>
+<div class="tube-container">
+  <div class="tube-fill" id="tubeFill"></div>
+</div>
+<p id="levelDesc"></p>
+
+<h3>Produits à risque</h3>
+<ul id="riskList"></ul>
+
+<h3>Produits sûrs</h3>
+<ul id="safeList"></ul>
+
+<h3>Alternatives possibles</h3>
+<ul id="altList"></ul>
+
+<h3>Bénéfices si vous changez vos habitudes</h3>
+<ul id="benefitList"></ul>
+
+<h3>Impacts sur la santé et l’environnement</h3>
+<ul id="impactList"></ul>
+</div>
+
+</div>
+
+<script>
+let currentSection=1;
+function nextSection(n){
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"))
+  document.getElementById("section"+n).classList.add("active")
+  currentSection=n
+}
+
+// produits hobbies
+const hobbyProducts={
+sport:[{n:"Gourde plastique",r:2},{n:"Vêtements synthétiques",r:1}],
+fitness:[{n:"Compléments industriels",r:2},{n:"Bouteilles plastique",r:2}],
+gaming:[{n:"Manette plastique",r:1},{n:"Casque audio",r:1}],
+cuisine:[{n:"Film plastique",r:2},{n:"Ustensiles plastique",r:2},{n:"Poêle antiadhésive",r:2}],
+bricolage:[{n:"Peintures classiques",r:3},{n:"Solvants",r:3},{n:"Colles",r:2}],
+jardinage:[{n:"Pesticides",r:3},{n:"Engrais chimiques",r:2}],
+peinture:[{n:"Peinture acrylique",r:2},{n:"Solvants peinture",r:3}],
+natation:[{n:"Bonnet silicone",r:1},{n:"Maillot synthétique",r:1}],
+randonnée:[{n:"Chaussures synthétiques",r:1}],
+cyclisme:[{n:"Gourde plastique",r:2}],
+musique:[{n:"Casque plastique",r:1}]
+}
+
+function generateHobbyProducts(){
+  nextSection(4)
+  let container=document.getElementById("hobbyProducts")
+  container.innerHTML=""
+  document.querySelectorAll("[data-hobby]:checked").forEach(h=>{
+    let list=hobbyProducts[h.dataset.hobby]
+    if(list){
+      list.forEach(p=>{
+        container.innerHTML+=`<label><input type="checkbox" data-risk="${p.r}" data-msg="Si vous utilisez ${p.n} régulièrement, exposition aux perturbateurs.">${p.n}</label><br>`
+      })
+    }
+  })
+}
+
+// bilan
+let riskProducts=[],safeProducts=[],alternatives=[],benefits=[]
+function showResults(){
+  nextSection(5)
+  let score=0
+  riskProducts=[],safeProducts=[],alternatives=[],benefits=[]
+  // produits section2
+  document.querySelectorAll("#section2 input:checked").forEach(p=>{
+    let r=parseInt(p.dataset.risk)
+    score+=r
+    if(r>=2){ riskProducts.push(p.parentElement.innerText); analyse(p.parentElement.innerText)}
+    else{safeProducts.push(p.parentElement.innerText)}
+  })
+  // produits hobbies
+  document.querySelectorAll("#section4 input:checked").forEach(p=>{
+    let r=parseInt(p.dataset.risk)
+    score+=r
+    if(r>=2){ riskProducts.push(p.parentElement.innerText); analyse(p.parentElement.innerText)}
+    else{safeProducts.push(p.parentElement.innerText)}
+  })
+  updateTube(score)
+  displayLists()
+}
+
+// tube PE
+function updateTube(score){
+  let percent=Math.min(score*4,90)
+  document.getElementById("tubeFill").style.height=percent+"%"
+  let desc=document.getElementById("levelDesc")
+  if(percent<25){
+    desc.innerText=`Exposition faible : ${percent}% (peu de produits à risque)`
+  }else if(percent<60){
+    desc.innerText=`Exposition modérée : ${percent}% (${percent}% d’exposition, certains produits contiennent des perturbateurs endocriniens)`
+  }else{
+    desc.innerText=`Exposition élevée : ${percent}% (beaucoup de produits et activités comportent des substances à risque)`
+  }
+}
+
+// analyse produits
+function analyse(name){
+  if(name.includes("Gel douche")){alternatives.push("Savon solide simple");benefits.push("Moins de parfums et conservateurs sur la peau")}
+  if(name.includes("Savon")){alternatives.push("Savon naturel sans parfum");benefits.push("Moins de produits chimiques sur la peau")}
+  if(name.includes("Shampoing")){alternatives.push("Shampoing bio ou sans sulfates");benefits.push("Peau et cheveux plus sains")}
+  if(name.includes("Lessive")){alternatives.push("Lessive écologique");benefits.push("Moins de produits chimiques dans l'environnement")}
+  if(name.includes("Plastique")){alternatives.push("Contenants verre/inox");benefits.push("Moins de BPA et phtalates")}
+  if(name.includes("Parfum")){alternatives.push("Limiter les parfums synthétiques");benefits.push("Réduction des substances allergènes")}
+  if(name.includes("Pesticides")){alternatives.push("Jardinage sans pesticides");benefits.push("Protection de la biodiversité")}
+  if(name.includes("Vernis")){alternatives.push("Vernis sans toxiques");benefits.push("Moins d'exposition aux solvants")}
+}
+
+// affichage
+function displayLists(){
+  fill("riskList",riskProducts)
+  fill("safeList",safeProducts)
+  fill("altList",alternatives)
+  fill("benefitList",benefits)
+  let impacts=[
+    "Certains produits peuvent dérégler ton système hormonal",
+    "Les produits chimiques s'accumulent dans la nature",
+    "Certains affectent poissons et insectes",
+    "Une exposition régulière peut influencer croissance, fertilité et métabolisme"
+  ]
+  fill("impactList",impacts)
+}
+function fill(id,array){
+  let list=document.getElementById(id)
+  list.innerHTML=""
+  array.slice(0,6).forEach(a=>{list.innerHTML+="<li>"+a+"</li>"})
+}
+
+// tooltips
+document.querySelectorAll("#section2 input").forEach(inp=>{
+  inp.addEventListener("change",()=>document.getElementById("tooltipProd").innerText=inp.dataset.msg||"")
+})
+document.querySelectorAll("#section4 input").forEach(inp=>{
+  inp.addEventListener("change",()=>document.getElementById("tooltipHobby").innerText=inp.dataset.msg||"")
+})
+</script>
+</body>
+</html>
